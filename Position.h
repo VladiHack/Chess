@@ -1,29 +1,50 @@
 #pragma once
+
 #include "Board.h"
+#include "Constants.h"
 
-    class Position {
-    private:
-        Board board;
-        int moveNumber;
-        bool whiteToPlay;
+class Position {
+private:
+    Board board;             
+    PieceColor sideToPlayColor;
+    int moveNumber;           
 
-    public:
-        Position();
-        Position(const Position& other);
-        Position& operator=(const Position& other);
-        ~Position();
+    int timeWhiteSeconds;    
+    int timeBlackSeconds;     
+    int incrementSeconds;    
 
-        void setStartingPosition();
+public:
+    Position();
+    Position(const Position& other);
+    Position& operator=(const Position& other);
+    ~Position() = default;
 
-        int getMoveNumber() const;
-        void setMoveNumber(int moveNumber);
+    void setStartingPosition();
 
-        bool isWhiteToPlay() const;
-        void changeSideToPlay();
+    const Board& getBoard() const;
+    Board& getBoard();
 
-        const Board& getBoard() const;
-        Board& getBoard();
+    bool isWhiteToPlay() const;
+    PieceColor getSideToPlay() const;
+    void changeSideToPlay();
 
-        bool operator==(const Position& other) const;
-        bool operator!=(const Position& other) const;
-    };
+    int getMoveNumber() const;
+    void setMoveNumber(int number);
+
+    bool squareIsAttacked(int row, int col, PieceColor byColor);
+    bool canShortCastle(PieceColor color);
+    bool canLongCastle(PieceColor color);
+
+    /*
+    void incrementMoveNumber();
+    int getWhiteTime() const;
+    int getBlackTime() const;
+    void setWhiteTime(int seconds);
+    void setBlackTime(int seconds);
+
+    int getIncrement() const;
+    void setIncrement(int seconds);
+    */
+    bool operator==(const Position& other) const;
+    bool operator!=(const Position& other) const;
+};

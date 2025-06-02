@@ -2,13 +2,14 @@
 #include "Piece.h"
 
 Piece::Piece()
-    : color(PieceColor::White), type(PieceType::Empty), symbol(U' ') {}
+    : color(PieceColor::White), type(PieceType::Empty), symbol(U' '), hasMoved(false) {}
 
-Piece::Piece(PieceColor color, PieceType type,const wchar_t symbol)
-    : color(color), type(type), symbol(symbol) {}
-
+Piece::Piece(PieceColor color, PieceType type,const wchar_t symbol, bool hasMoved)
+    : color(color), type(type), symbol(symbol),hasMoved(hasMoved) {}
+Piece::Piece(PieceColor color, PieceType type, const wchar_t symbol)
+    : color(color), type(type), symbol(symbol),hasMoved(false){}
 Piece::Piece(const Piece& piece):
-    color(piece.color), type(piece.type), symbol(piece.symbol) {}
+    color(piece.color), type(piece.type), symbol(piece.symbol),hasMoved(piece.hasMoved) {}
 
 PieceColor Piece::getColor() const 
 {
@@ -25,4 +26,12 @@ wchar_t Piece::getSymbol() const
     return symbol;
 }
 
+bool Piece::getHasMoved() const
+{
+    return hasMoved;
+}
 
+void Piece::setHasMoved()
+{
+    hasMoved = true;
+}

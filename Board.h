@@ -26,8 +26,7 @@ public:
 
     Piece* getPieceAt(int row, int col) const;
     void setPieceAt(int row, int col, Piece* piece);
-
-    void setInitialPosition();
+    void play(int rowFrom, int ColFrom, int rowTo, int colTo, Piece* piece);
 
     bool operator==(const Board& other) const;
     bool operator!=(const Board& other) const;
