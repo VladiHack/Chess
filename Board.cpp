@@ -59,13 +59,49 @@ void Board::play(int rowFrom,int ColFrom,int rowTo, int colTo, Piece* piece)
 
     if (piece)
     {
-        piece->setHasMoved();
+        piece->setHasMoved(rowFrom,ColFrom,rowTo,colTo);
     }
+    
+
+    if (piece&&piece->getType() == PieceType::Pawn)
+    {
+        if (isEnPassantMove(rowFrom, ColFrom, rowTo, colTo, piece))
+        {
+            //Clear square of the pawn next to ours
+            squares[rowFrom][colTo] = nullptr;
+        }
+    }
+
     squares[rowTo][colTo] = piece;
     squares[rowFrom][ColFrom] = nullptr;
 }
 
- 
+
+bool Board::isEnPassantMove(int rowFrom, int colFrom, int rowTo, int colTo, Piece* piece) const
+{
+    if (!piece || piece->getType() != PieceType::Pawn)
+        return false;
+
+    int direction = (piece->getColor() == PieceColor::White) ? 1 : -1;
+
+    // En passant: pawn moves diagonally by one square to an empty square
+    if (abs(colTo - colFrom) == 1 && (rowTo - rowFrom) == direction && squares[rowTo][colTo] == nullptr)
+    {
+         Piece* adjacentPawn = squares[rowFrom][colTo];
+        if (adjacentPawn && adjacentPawn->getType() == PieceType::Pawn &&
+            adjacentPawn->getColor() != piece->getColor() &&
+             adjacentPawn->getHasMoved())
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+
+
+
 bool Board::operator==(const Board& other) const
 {
     for (int i = 0; i <Constants::ROWS; i++)

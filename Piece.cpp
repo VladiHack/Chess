@@ -31,7 +31,7 @@ bool Piece::getHasMoved() const
     return hasMoved;
 }
 
-void Piece::setHasMoved()
+void Piece::setHasMoved(int rowFrom,int colFrom,int rowTo,int colTo)
 {
     hasMoved = true;
 }

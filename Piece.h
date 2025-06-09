@@ -23,8 +23,8 @@ public:
     PieceColor getColor() const;
     PieceType getType() const;
     wchar_t getSymbol() const;
-    bool getHasMoved() const;
-    void setHasMoved();
+    virtual bool getHasMoved() const;
+    virtual void setHasMoved(int rowFrom,int colFrom,int rowTo,int colTo);
 
     virtual bool isValidMove(int fromRow, int fromCol, int toRow, int toCol, const Board& board) const = 0;
     virtual Piece* clone() const = 0;

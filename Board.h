@@ -26,7 +26,9 @@ public:
 
     Piece* getPieceAt(int row, int col) const;
     void setPieceAt(int row, int col, Piece* piece);
+
     void play(int rowFrom, int ColFrom, int rowTo, int colTo, Piece* piece);
+    bool isEnPassantMove(int rowFrom, int colFrom, int rowTo, int colTo, Piece* piece) const;
 
     bool operator==(const Board& other) const;
     bool operator!=(const Board& other) const;

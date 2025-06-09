@@ -18,3 +18,7 @@ inline const char* colorToStr(PieceColor color)
 
     return "Black";
 }
+inline bool isDoubleJumpMove(int rowFrom, int colFrom, int rowTo, int colTo)
+{
+    return (absVal(rowTo - rowFrom) == 2 && (colTo == colFrom));
+}
