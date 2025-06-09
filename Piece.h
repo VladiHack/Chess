@@ -1,5 +1,5 @@
 #pragma once
-
+#include "Constants.h"
 enum class PieceColor { White, Black };
 enum class PieceType { Pawn, Rook, Knight, Bishop, Queen, King, Empty };
 
@@ -27,4 +27,5 @@ public:
     void setHasMoved();
 
     virtual bool isValidMove(int fromRow, int fromCol, int toRow, int toCol, const Board& board) const = 0;
+    virtual Piece* clone() const = 0;
 };

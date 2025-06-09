@@ -1,16 +1,14 @@
 #include "Position.h"
 
 
-Position::Position(): board(), sideToPlayColor(PieceColor::White), moveNumber(1),
-timeWhiteSeconds(600), timeBlackSeconds(600), incrementSeconds(5) // default: 10 min + 5s
+Position::Position(): board(), sideToPlayColor(PieceColor::White), moveNumber(1) 
 {
     setStartingPosition();
 }
 
 
 Position::Position(const Position& other)
-    : board(other.board), moveNumber(other.moveNumber), sideToPlayColor(PieceColor::White),
-    timeWhiteSeconds(other.timeWhiteSeconds),timeBlackSeconds(other.timeBlackSeconds),incrementSeconds(other.incrementSeconds){}
+    : board(other.board), moveNumber(other.moveNumber), sideToPlayColor(other.getSideToPlay()) {}
 
 Position& Position::operator=(const Position& other) 
 {
@@ -23,43 +21,42 @@ Position& Position::operator=(const Position& other)
     return *this;
 }
 
-void Position::setStartingPosition() 
+void Position::setStartingPosition()
 {
-    board.free();  
+    board.free();
 
     // White pieces
-    board.setPieceAt(0, 0, new Rook(PieceColor::White));
-    board.setPieceAt(0, 1, new Knight(PieceColor::White));
-    board.setPieceAt(0, 2, new Bishop(PieceColor::White));
-    board.setPieceAt(0, 3, new Queen(PieceColor::White));
-    board.setPieceAt(0, 4, new King(PieceColor::White));
-    board.setPieceAt(0, 5, new Bishop(PieceColor::White));
-    board.setPieceAt(0, 6, new Knight(PieceColor::White));
-    board.setPieceAt(0, 7, new Rook(PieceColor::White));
+    board.setPieceAt(Constants::WhiteBackRank, Constants::QueensideRookCol, new Rook(PieceColor::White));
+    board.setPieceAt(Constants::WhiteBackRank, Constants::QueensideKnightCol, new Knight(PieceColor::White));
+    board.setPieceAt(Constants::WhiteBackRank, Constants::QueensideBishopCol, new Bishop(PieceColor::White));
+    board.setPieceAt(Constants::WhiteBackRank, Constants::QueenCol, new Queen(PieceColor::White));
+    board.setPieceAt(Constants::WhiteBackRank, Constants::KingCol, new King(PieceColor::White));
+    board.setPieceAt(Constants::WhiteBackRank, Constants::KingsideBishopCol, new Bishop(PieceColor::White));
+    board.setPieceAt(Constants::WhiteBackRank, Constants::KingsideKnightCol, new Knight(PieceColor::White));
+    board.setPieceAt(Constants::WhiteBackRank, Constants::KingsideRookCol, new Rook(PieceColor::White));
 
-    for (int col = 0; col < 8; ++col) 
+    for (int col = 0; col < Constants::COLS; ++col)
     {
-        board.setPieceAt(1, col, new Pawn(PieceColor::White));
+        board.setPieceAt(Constants::WhitePawnRow, col, new Pawn(PieceColor::White));
     }
 
     // Black pieces
-    board.setPieceAt(7, 0, new Rook(PieceColor::Black));
-    board.setPieceAt(7, 1, new Knight(PieceColor::Black));
-    board.setPieceAt(7, 2, new Bishop(PieceColor::Black));
-    board.setPieceAt(7, 3, new Queen(PieceColor::Black));
-    board.setPieceAt(7, 4, new King(PieceColor::Black));
-    board.setPieceAt(7, 5, new Bishop(PieceColor::Black));
-    board.setPieceAt(7, 6, new Knight(PieceColor::Black));
-    board.setPieceAt(7, 7, new Rook(PieceColor::Black));
+    board.setPieceAt(Constants::BlackBackRank, Constants::QueensideRookCol, new Rook(PieceColor::Black));
+    board.setPieceAt(Constants::BlackBackRank, Constants::QueensideKnightCol, new Knight(PieceColor::Black));
+    board.setPieceAt(Constants::BlackBackRank, Constants::QueensideBishopCol, new Bishop(PieceColor::Black));
+    board.setPieceAt(Constants::BlackBackRank, Constants::QueenCol, new Queen(PieceColor::Black));
+    board.setPieceAt(Constants::BlackBackRank, Constants::KingCol, new King(PieceColor::Black));
+    board.setPieceAt(Constants::BlackBackRank, Constants::KingsideBishopCol, new Bishop(PieceColor::Black));
+    board.setPieceAt(Constants::BlackBackRank, Constants::KingsideKnightCol, new Knight(PieceColor::Black));
+    board.setPieceAt(Constants::BlackBackRank, Constants::KingsideRookCol, new Rook(PieceColor::Black));
 
-    for (int col = 0; col < 8; ++col)
+    for (int col = 0; col < Constants::COLS; ++col)
     {
-        board.setPieceAt(6, col, new Pawn(PieceColor::Black));
+        board.setPieceAt(Constants::BlackPawnRow, col, new Pawn(PieceColor::Black));
     }
 
-    moveNumber = 1;
-    sideToPlayColor = PieceColor::White;
 }
+
 
 int Position::getMoveNumber() const 
 {
@@ -117,9 +114,9 @@ bool Position::operator!=(const Position& other) const
 
 bool Position::squareIsAttacked(int row, int col, PieceColor byColor) 
 {
-    for (int startRow = 0; startRow < 8; ++startRow) 
+    for (int startRow = 0; startRow < Constants::ROWS; ++startRow) 
     {
-        for (int startCol = 0; startCol < 8; ++startCol)
+        for (int startCol = 0; startCol < Constants::COLS; ++startCol)
         {
             Piece* attacker = board.getPieceAt(startRow,startCol);
             if (attacker && attacker->getColor() == byColor) 

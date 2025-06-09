@@ -6,7 +6,7 @@ Knight::Knight(PieceColor color)
 
 bool Knight::isValidMove(int fromRow, int fromCol, int toRow, int toCol, const Board& board) const
 {
-    if (isOutOfBoard(ROWS, COLS, toRow, toCol))
+    if (isOutOfBoard(Constants::ROWS,Constants::COLS, toRow, toCol))
     {
         return false;
     }
@@ -28,4 +28,9 @@ bool Knight::isValidMove(int fromRow, int fromCol, int toRow, int toCol, const B
 
     // If occupied, can only move if target is enemy piece
     return target->getColor() != color;
+}
+
+Knight* Knight::clone() const
+{
+    return new Knight(*this);
 }

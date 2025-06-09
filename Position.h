@@ -9,10 +9,6 @@ private:
     PieceColor sideToPlayColor;
     int moveNumber;           
 
-    int timeWhiteSeconds;    
-    int timeBlackSeconds;     
-    int incrementSeconds;    
-
 public:
     Position();
     Position(const Position& other);
@@ -35,16 +31,6 @@ public:
     bool canShortCastle(PieceColor color);
     bool canLongCastle(PieceColor color);
 
-    /*
-    void incrementMoveNumber();
-    int getWhiteTime() const;
-    int getBlackTime() const;
-    void setWhiteTime(int seconds);
-    void setBlackTime(int seconds);
-
-    int getIncrement() const;
-    void setIncrement(int seconds);
-    */
     bool operator==(const Position& other) const;
     bool operator!=(const Position& other) const;
 };

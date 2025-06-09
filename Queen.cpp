@@ -14,3 +14,8 @@ bool Queen::isValidMove(int fromRow, int fromCol, int toRow, int toCol, const Bo
     return rookLogic.isValidMove(fromRow, fromCol, toRow, toCol, board) ||
         bishopLogic.isValidMove(fromRow, fromCol, toRow, toCol, board);
 }
+
+Queen* Queen::clone() const
+{
+    return new Queen(*this);
+}

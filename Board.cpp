@@ -3,9 +3,9 @@
 
 Board::Board()
 {
-    for (int row = 0; row < ROWS; ++row)
+    for (int row = 0; row <Constants::ROWS; ++row)
     {
-        for (int col = 0; col < COLS; ++col)
+        for (int col = 0; col <Constants::COLS; ++col)
         {
             squares[row][col] = nullptr;
         }
@@ -35,7 +35,7 @@ Piece* Board::getPieceAt(int row, int col) const
 {
     //Convert coordinates
 
-    if (row<0 || row>=ROWS || col<0 || col >= COLS)
+    if (row<0 || row>=Constants::ROWS || col<0 || col >=Constants::COLS)
     {
         //throw exception
         throw std::out_of_range("Invalid coordinates!");
@@ -46,14 +46,13 @@ Piece* Board::getPieceAt(int row, int col) const
 
 void Board::setPieceAt(int row, int col, Piece * piece)
 {
-    //check if squares[row][col] already has a piece
-    
+    delete squares[row][col];
     squares[row][col] = piece;
 }
 
 void Board::play(int rowFrom,int ColFrom,int rowTo, int colTo, Piece* piece)
 {
-    if (isOutOfBoard(ROWS, COLS, rowTo, colTo))
+    if (isOutOfBoard(Constants::ROWS,Constants::COLS, rowTo, colTo))
     {
         return;
     }
@@ -69,9 +68,9 @@ void Board::play(int rowFrom,int ColFrom,int rowTo, int colTo, Piece* piece)
  
 bool Board::operator==(const Board& other) const
 {
-    for (int i = 0; i < ROWS; i++)
+    for (int i = 0; i <Constants::ROWS; i++)
     {
-        for (int j = 0; j < COLS; j++)
+        for (int j = 0; j <Constants::COLS; j++)
         {
             if (squares[i][j] != other.squares[i][j])
             {
@@ -88,19 +87,27 @@ bool Board::operator!=(const Board& other) const
 
 void Board::copyFrom(const Board& board)
 {
-    for (int i = 0; i < ROWS; i++)
+    for (int i = 0; i <Constants::ROWS; i++)
     {
-        for (int j = 0; j < COLS; j++)
+        for (int j = 0; j <Constants::COLS; j++)
         {
-            squares[i][j] = board.squares[i][j];
+            if (board.squares[i][j])
+            {
+                squares[i][j] = board.squares[i][j]->clone();
+            }
+            else
+            {
+                squares[i][j] = nullptr;
+            }
         }
     }
 }
+
 void Board::free()
 {
-    for (int i = 0; i < ROWS; i++)
+    for (int i = 0; i <Constants::ROWS; i++)
     {
-        for (int j = 0; j < COLS; j++)
+        for (int j = 0; j <Constants::COLS; j++)
         {
             delete squares[i][j];
             squares[i][j] = nullptr;

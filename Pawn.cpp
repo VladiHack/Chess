@@ -6,7 +6,7 @@ Pawn::Pawn(PieceColor color)
 
 bool Pawn::isValidMove(int fromRow, int fromCol, int toRow, int toCol, const Board& board) const
 {
-    if (isOutOfBoard(ROWS, COLS, toRow, toCol))
+    if (isOutOfBoard(Constants::ROWS,Constants::COLS, toRow, toCol))
     {
         return false;
     }
@@ -39,7 +39,7 @@ bool Pawn::isValidMove(int fromRow, int fromCol, int toRow, int toCol, const Boa
     // Capture diagonally
     if (absVal(toCol - fromCol) == 1 && toRow - fromRow == direction)
     {
-        Piece* target = board.getPieceAt(toRow + 1, toCol + 1);
+        Piece* target = board.getPieceAt(toRow, toCol);
         if (target != nullptr && target->getColor() != color)
         {
             return true;
@@ -49,4 +49,8 @@ bool Pawn::isValidMove(int fromRow, int fromCol, int toRow, int toCol, const Boa
     // TODO: Add en passant etc.
 
     return false;
+}
+Pawn* Pawn::clone() const 
+{
+    return new Pawn(*this);
 }

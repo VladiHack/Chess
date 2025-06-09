@@ -6,7 +6,7 @@ Bishop::Bishop(PieceColor color)
 bool Bishop::isValidMove(int fromRow, int fromCol, int toRow, int toCol, const Board& board) const
 {
     // Check bounds
-    if (isOutOfBoard(ROWS, COLS, toRow, toCol))
+    if (isOutOfBoard(Constants::ROWS,Constants::COLS, toRow, toCol))
     {
         return false;
     }
@@ -46,4 +46,9 @@ bool Bishop::isValidMove(int fromRow, int fromCol, int toRow, int toCol, const B
     }
 
     return target->getColor() != color; // capture enemy piece
+}
+
+Bishop* Bishop::clone() const 
+{
+    return new Bishop(*this);
 }

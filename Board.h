@@ -7,16 +7,16 @@
 #include "Bishop.h"
 #include "Queen.h"
 #include "King.h"
+#include "Constants.h"
 
-const static int ROWS = 8;
-const static int COLS = 8;
+
 
 class Piece;
 
 class Board
 {
 private:
-    Piece* squares[ROWS][COLS]; // Each square contains a piece or nullptr
+    Piece* squares[Constants::ROWS][Constants::COLS]; // Each square contains a piece or nullptr
 
 public:
     Board();

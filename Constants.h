@@ -4,6 +4,9 @@ namespace Constants {
 
     constexpr int BoardSize = 8;
 
+    constexpr int ROWS = 8;
+    constexpr int COLS = 8;
+
     // King starting positions
     constexpr int WhiteKingRow = 0;
     constexpr int BlackKingRow = 7;
@@ -13,15 +16,26 @@ namespace Constants {
     constexpr int KingsideRookCol = 7;
     constexpr int QueensideRookCol = 0;
 
-    // Castling path columns (for king move + check)
-    constexpr int KingsideCastleCols[3] = { 4, 5, 6 }; // current, through, target
-    constexpr int QueensideCastleCols[3] = { 4, 3, 2 }; // current, through, target
+    // Queen starting positions
+    constexpr int WhiteQueenRow = 0;
+    constexpr int BlackQueenRow = 7;
+    constexpr int QueenCol = 3;
 
-    // Empty squares between king and rook
-    constexpr int WhiteKingsideEmptyCols[2] = { 5, 6 };
-    constexpr int WhiteQueensideEmptyCols[3] = { 1, 2, 3 };
+    // Knight starting positions
+    constexpr int KingsideKnightCol = 6;
+    constexpr int QueensideKnightCol = 1;
 
-    constexpr int BlackKingsideEmptyCols[2] = { 5, 6 };
-    constexpr int BlackQueensideEmptyCols[3] = { 1, 2, 3 };
+    // Bishop starting positions
+    constexpr int KingsideBishopCol = 5;
+    constexpr int QueensideBishopCol = 2;
+
+    // Pawn starting rows
+    constexpr int WhitePawnRow = 1;
+    constexpr int BlackPawnRow = 6;
+
+    // Full rows for major pieces
+    constexpr int WhiteBackRank = 0;
+    constexpr int BlackBackRank = 7;
 
 }
+

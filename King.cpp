@@ -2,13 +2,12 @@
 #include <cmath>
 #include "Board.h"
 
-King::King(PieceColor color)
-    : Piece(color, PieceType::King, (color == PieceColor::White) ? L'♔' : L'♚'){}
+King::King(PieceColor color) : Piece(color, PieceType::King, (color == PieceColor::White) ? L'♔' : L'♚') {}
 
 bool King::isValidMove(int fromRow, int fromCol, int toRow, int toCol, const Board& board) const 
 {
     // Check bounds
-    if (isOutOfBoard(ROWS, COLS, toRow, toCol))
+    if (isOutOfBoard(Constants::ROWS,Constants::COLS, toRow, toCol))
     {
         return false;
     }
@@ -25,4 +24,9 @@ bool King::isValidMove(int fromRow, int fromCol, int toRow, int toCol, const Boa
 
     // King moves one square in any direction
     return (rowDiff <= 1 && colDiff <= 1 && rowDiff+colDiff>0);
+}
+
+King* King::clone() const 
+{
+    return new King(*this);
 }
