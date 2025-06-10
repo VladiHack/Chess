@@ -154,6 +154,11 @@ int main()
         }
 
         // Execute move
+        if (position.isLegalMove(fromRow, fromCol, toRow, toCol)==false)
+        {
+            cout << "You are in check!\n";
+            continue;
+        }
         board.play(fromRow, fromCol, toRow, toCol, piece);
 
         cout << "Move successful!\n";

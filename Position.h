@@ -33,6 +33,7 @@ public:
     
     bool hasLegalMoves(PieceColor color) const;
     bool isInCheck(PieceColor color);
+    bool isLegalMove(int rowFrom, int coLFrom, int rowTo, int colTo);
 
     bool isCheckMate(PieceColor color);
     bool isStalemate(PieceColor color);

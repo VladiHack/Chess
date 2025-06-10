@@ -253,6 +253,29 @@ bool Position::isInCheck(PieceColor color)
     }
 }
 
+bool Position::isLegalMove(int rowFrom, int colFrom, int rowTo, int colTo)
+{
+    if (isOutOfBoard(Constants::ROWS, Constants::COLS, rowTo, colTo) || remainsOnTheSameSquare(rowFrom,colFrom,rowTo,colTo))
+    {
+        return false;
+    }
+
+    Position copy = *this;
+    Piece* movingPiece = copy.board.getPieceAt(rowFrom, colFrom);
+    if (movingPiece)
+    {
+        copy.board.play(rowFrom, colFrom, rowTo, colTo, movingPiece->clone());
+
+        if (!copy.isInCheck(movingPiece->getColor()))
+        {
+            return true;
+        }
+    }
+
+    return false;
+
+}
+
 bool Position::isCheckMate(PieceColor color) 
 {
     return !hasLegalMoves(color) && isInCheck(color);

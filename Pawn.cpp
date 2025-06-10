@@ -19,7 +19,7 @@
         if (fromCol == toCol)
         {
             // Single step forward
-            if (toRow - fromRow == direction && board.getPieceAt(toRow + direction, toCol) == nullptr)
+            if (toRow - fromRow == direction && board.getPieceAt(toRow, toCol) == nullptr)
             {
                 return true;
             }

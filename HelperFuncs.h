@@ -27,3 +27,4 @@ inline bool remainsOnTheSameSquare(int rowFrom, int colFrom, int rowTo, int colT
 {
     return (rowFrom == rowTo) && (colFrom == colTo);
 }
+
