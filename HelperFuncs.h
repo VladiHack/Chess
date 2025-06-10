@@ -22,3 +22,8 @@ inline bool isDoubleJumpMove(int rowFrom, int colFrom, int rowTo, int colTo)
 {
     return (absVal(rowTo - rowFrom) == 2 && (colTo == colFrom));
 }
+
+inline bool remainsOnTheSameSquare(int rowFrom, int colFrom, int rowTo, int colTo)
+{
+    return (rowFrom == rowTo) && (colFrom == colTo);
+}

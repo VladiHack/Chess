@@ -7,7 +7,7 @@ King::King(PieceColor color) : Piece(color, PieceType::King, (color == PieceColo
 bool King::isValidMove(int fromRow, int fromCol, int toRow, int toCol, const Board& board) const 
 {
     // Check bounds
-    if (isOutOfBoard(Constants::ROWS,Constants::COLS, toRow, toCol))
+    if (isOutOfBoard(Constants::ROWS,Constants::COLS, toRow, toCol) || remainsOnTheSameSquare(fromRow,fromCol,toRow,toCol))
     {
         return false;
     }

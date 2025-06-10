@@ -30,6 +30,12 @@ public:
     bool squareIsAttacked(int row, int col, PieceColor byColor);
     bool canShortCastle(PieceColor color);
     bool canLongCastle(PieceColor color);
+    
+    bool hasLegalMoves(PieceColor color) const;
+    bool isInCheck(PieceColor color);
+
+    bool isCheckMate(PieceColor color);
+    bool isStalemate(PieceColor color);
 
     bool operator==(const Position& other) const;
     bool operator!=(const Position& other) const;

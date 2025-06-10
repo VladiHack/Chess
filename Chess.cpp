@@ -136,13 +136,17 @@ int main()
             cout << "Invalid input format. Use format like e2 e4.\n";
             continue;
         }
-
         Piece* piece = board.getPieceAt(fromRow, fromCol);
-        if (!piece) {
+        if (!piece)
+        {
             cout << "No piece at source square.\n";
             continue;
         }
-
+        if (position.getSideToPlay() != piece->getColor())
+        {
+            cout << "It's not your turn!\n";
+            continue;
+        }
         if (!piece->isValidMove(fromRow, fromCol, toRow, toCol, board)) 
         {
             cout << "Invalid move for this piece.\n";
@@ -154,6 +158,19 @@ int main()
 
         cout << "Move successful!\n";
         position.changeSideToPlay();
+
+        if (position.isCheckMate(position.getSideToPlay()))
+        {
+            cout << "Checkmate!\n";
+            printChessBoard(position.getBoard());
+            break;
+        }
+        if (position.isStalemate(position.getSideToPlay()))
+        {
+            cout << "Stalemate!\n";
+            printChessBoard(position.getBoard());
+            break;
+        }
     }
 
     return 0;

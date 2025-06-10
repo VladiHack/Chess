@@ -99,7 +99,21 @@ bool Board::isEnPassantMove(int rowFrom, int colFrom, int rowTo, int colTo, Piec
     return false;
 }
 
-
+void Board::getKingCoordinates(int& row, int& col, PieceColor color)
+{
+    for (int i = 0; i < Constants::ROWS; i++)
+    {
+        for (int j = 0; j < Constants::COLS; j++)
+        {
+            if (squares[i][j] && squares[i][j]->getColor()==color && squares[i][j]->getType() == PieceType::King)
+            {
+                row = i;
+                col = j;
+                return;
+            }
+        }
+    }
+}
 
 
 bool Board::operator==(const Board& other) const

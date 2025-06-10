@@ -204,3 +204,60 @@ bool Position::canLongCastle(PieceColor color)
 
     return true;
 }
+
+bool Position::hasLegalMoves(PieceColor color) const
+{
+    for (int fromRow = 0; fromRow < Constants::ROWS; ++fromRow)
+    {
+        for (int fromCol = 0; fromCol < Constants::COLS; ++fromCol)
+        {
+            Piece* piece = board.getPieceAt(fromRow, fromCol);
+            if (piece && piece->getColor() == color)
+            {
+                for (int toRow = 0; toRow < Constants::ROWS; ++toRow)
+                {
+                    for (int toCol = 0; toCol < Constants::COLS; ++toCol)
+                    {
+                        if (piece->isValidMove(fromRow, fromCol, toRow, toCol, board))
+                        {
+                            Position copy = *this;
+                            Piece* movingPiece = copy.board.getPieceAt(fromRow, fromCol);
+                            copy.board.play(fromRow, fromCol, toRow, toCol, movingPiece->clone());
+
+                            if (!copy.isInCheck(color))
+                            {
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    return false;
+}
+
+bool Position::isInCheck(PieceColor color) 
+{
+    int rowKing = 0;
+    int colKing = 0;
+    this->board.getKingCoordinates(rowKing, colKing, color);
+    if (color == PieceColor::White)
+    {
+        return squareIsAttacked(rowKing, colKing, PieceColor::Black);
+    }
+    else 
+    {
+        return squareIsAttacked(rowKing, colKing, PieceColor::White);
+    }
+}
+
+bool Position::isCheckMate(PieceColor color) 
+{
+    return !hasLegalMoves(color) && isInCheck(color);
+}
+bool Position::isStalemate(PieceColor color)
+{
+    return !hasLegalMoves(color) && !isInCheck(color);
+}

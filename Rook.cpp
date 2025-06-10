@@ -5,7 +5,7 @@ Rook::Rook(PieceColor color)
 
 bool Rook::isValidMove(int fromRow, int fromCol, int toRow, int toCol, const Board& board) const
 {
-    if (isOutOfBoard(Constants::ROWS,Constants::COLS, toRow, toCol))
+    if (isOutOfBoard(Constants::ROWS, Constants::COLS, toRow, toCol) || remainsOnTheSameSquare(fromRow, fromCol, toRow, toCol))
     {
         return false;
     }
