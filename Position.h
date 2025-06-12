@@ -22,6 +22,7 @@ public:
     bool isWhiteToPlay() const;
     PieceColor getSideToPlay() const;
     void changeSideToPlay();
+    void setSideToPlayColor(PieceColor color);
 
     bool squareIsAttacked(int row, int col, PieceColor byColor);
     bool canShortCastle(PieceColor color);

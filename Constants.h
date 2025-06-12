@@ -2,6 +2,8 @@
 
 namespace Constants {
 
+    static constexpr const char* FILE_NAME = "game.dat";
+
     constexpr int BoardSize = 8;
 
     constexpr int ROWS = 8;

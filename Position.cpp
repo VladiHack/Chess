@@ -390,3 +390,8 @@ bool Position::isInsufficientMaterial() const
 
     return false;
 }
+
+void Position::setSideToPlayColor(PieceColor color)
+{
+    sideToPlayColor = color;
+}

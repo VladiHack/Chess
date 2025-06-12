@@ -1,6 +1,7 @@
 #pragma once
 #include "MyVector.hpp"
 #include "Position.h"
+#include <fstream>
 
 class Game {
 private:
@@ -14,4 +15,8 @@ public:
     bool isThreefoldRepetition() const;
 
     const MyVector<Position*>& getHistory() const;
+
+
+    bool saveToFile(const std::string& filename) const;
+    bool loadFromFile(const std::string& filename);
 };

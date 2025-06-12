@@ -3,8 +3,6 @@
     Pawn::Pawn(PieceColor color)
         : Piece(color, PieceType::Pawn, (color == PieceColor::White) ? L'♙' : L'♙') {}
 
-    //L'♙' : L'♟'
-
     bool Pawn::isValidMove(int fromRow, int fromCol, int toRow, int toCol, const Board& board) const
     {
         if (isOutOfBoard(Constants::ROWS, Constants::COLS, toRow, toCol) || remainsOnTheSameSquare(fromRow, fromCol, toRow, toCol))
