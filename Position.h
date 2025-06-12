@@ -6,8 +6,7 @@
 class Position {
 private:
     Board board;             
-    PieceColor sideToPlayColor;
-    int moveNumber;           
+    PieceColor sideToPlayColor;      
 
 public:
     Position();
@@ -24,9 +23,6 @@ public:
     PieceColor getSideToPlay() const;
     void changeSideToPlay();
 
-    int getMoveNumber() const;
-    void setMoveNumber(int number);
-
     bool squareIsAttacked(int row, int col, PieceColor byColor);
     bool canShortCastle(PieceColor color);
     bool canLongCastle(PieceColor color);
@@ -37,6 +33,9 @@ public:
 
     bool isCheckMate(PieceColor color);
     bool isStalemate(PieceColor color);
+
+
+    void promotePawnIfNeeded(int row, int col, PieceType promoteTo);
 
     bool operator==(const Position& other) const;
     bool operator!=(const Position& other) const;

@@ -2,7 +2,7 @@
 #include <windows.h>
 #include <io.h>
 #include <fcntl.h>
-#include "Position.h"
+#include "Game.h"
 
 using namespace std;
 
@@ -61,12 +61,16 @@ bool parseMove(const char* input, int& fromRow, int& fromCol, int& toRow, int& t
 
 int main() 
 {
-    Position position;
-    position.setStartingPosition();
+    Position* position = new Position();
+    position->setStartingPosition();
+
+    Game game;
+    game.addPosition(new Position(*position));
+
 
     while (true)
     {
-        printChessBoard(position.getBoard());
+        printChessBoard(position->getBoard());
 
         cout << "\nEnter your move (e.g. e2 e4, 0-0, 0-0-0) or 'exit': ";
         char input[10];
@@ -75,14 +79,14 @@ int main()
         if (strcmp(input, "exit") == 0)
             break;
 
-        Board& board = position.getBoard();
-        PieceColor currentColor = position.isWhiteToPlay() ? PieceColor::White : PieceColor::Black;
+        Board& board = position->getBoard();
+        PieceColor currentColor = position->isWhiteToPlay() ? PieceColor::White : PieceColor::Black;
         int row = (currentColor == PieceColor::White) ? 0 : 7;
 
         // Handle short castle
         if (strcmp(input, "0-0") == 0)
         {
-            if (position.canShortCastle(currentColor))
+            if (position->canShortCastle(currentColor))
             {
                 Piece* king = board.getPieceAt(row, Constants::KingCol);
                 Piece* rook = board.getPieceAt(row, Constants::KingsideRookCol);
@@ -94,7 +98,10 @@ int main()
                 board.play(row, Constants::KingsideRookCol, row, Constants::KingCol+1, rook);
 
                 cout << "Short castle successful!\n";
-                position.changeSideToPlay();
+                position->changeSideToPlay();
+
+                game.addPosition(new Position(*position));
+
                 continue;
             }
             else
@@ -107,7 +114,7 @@ int main()
         // Handle long castle
         if (strcmp(input, "0-0-0") == 0)
         {
-            if (position.canLongCastle(currentColor))
+            if (position->canLongCastle(currentColor))
             {
                 Piece* king = board.getPieceAt(row, Constants::KingCol);
                 Piece* rook = board.getPieceAt(row, Constants::QueensideRookCol);
@@ -119,7 +126,10 @@ int main()
                 board.play(row, Constants::QueensideRookCol, row, Constants::KingCol - 1, rook);
 
                 cout << "Long castle successful!\n";
-                position.changeSideToPlay();
+                position->changeSideToPlay();
+
+                game.addPosition(new Position(*position));
+
                 continue;
             }
             else
@@ -142,7 +152,7 @@ int main()
             cout << "No piece at source square.\n";
             continue;
         }
-        if (position.getSideToPlay() != piece->getColor())
+        if (position->getSideToPlay() != piece->getColor())
         {
             cout << "It's not your turn!\n";
             continue;
@@ -154,29 +164,60 @@ int main()
         }
 
         // Execute move
-        if (position.isLegalMove(fromRow, fromCol, toRow, toCol)==false)
+        if (position->isLegalMove(fromRow, fromCol, toRow, toCol)==false)
         {
             cout << "You are in check!\n";
             continue;
         }
         board.play(fromRow, fromCol, toRow, toCol, piece);
 
-        cout << "Move successful!\n";
-        position.changeSideToPlay();
+        // Check for promotion
+        if (piece->getType() == PieceType::Pawn &&
+            ((piece->getColor() == PieceColor::White && toRow == 7) ||
+                (piece->getColor() == PieceColor::Black && toRow == 0))) {
 
-        if (position.isCheckMate(position.getSideToPlay()))
+            cout << "Promote to (q, r, b, n): ";
+            char choice;
+            cin >> choice;
+
+            PieceType promoteTo;
+            switch (tolower(choice)) {
+            case 'q': promoteTo = PieceType::Queen; break;
+            case 'r': promoteTo = PieceType::Rook; break;
+            case 'b': promoteTo = PieceType::Bishop; break;
+            case 'n': promoteTo = PieceType::Knight; break;
+            default:
+                cout << "Invalid choice, defaulting to Queen.\n";
+                promoteTo = PieceType::Queen;
+            }
+
+            position->promotePawnIfNeeded(toRow, toCol, promoteTo);
+        }
+        cout << "Move successful!\n";
+        position->changeSideToPlay();
+
+        game.addPosition(new Position(*position));
+
+        if (game.isThreefoldRepetition()) 
         {
-            cout << "Checkmate!\n";
-            printChessBoard(position.getBoard());
+            cout << "Draw by threefold repetition!\n";
+            printChessBoard(position->getBoard());
             break;
         }
-        if (position.isStalemate(position.getSideToPlay()))
+        if (position->isCheckMate(position->getSideToPlay()))
+        {
+            cout << "Checkmate!\n";
+            printChessBoard(position->getBoard());
+            break;
+        }
+        if (position->isStalemate(position->getSideToPlay()))
         {
             cout << "Stalemate!\n";
-            printChessBoard(position.getBoard());
+            printChessBoard(position->getBoard());
             break;
         }
     }
 
+    delete position;
     return 0;
 }

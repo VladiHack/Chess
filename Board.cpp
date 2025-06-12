@@ -116,13 +116,25 @@ void Board::getKingCoordinates(int& row, int& col, PieceColor color)
 }
 
 
-bool Board::operator==(const Board& other) const
+bool Board::operator==(const Board& other) const 
 {
-    for (int i = 0; i <Constants::ROWS; i++)
+    for (int i = 0; i < Constants::ROWS; ++i)
     {
-        for (int j = 0; j <Constants::COLS; j++)
+        for (int j = 0; j < Constants::COLS; ++j)
         {
-            if (squares[i][j] != other.squares[i][j])
+            Piece* thisPiece = squares[i][j];
+            Piece* otherPiece = other.squares[i][j];
+
+            if (thisPiece == nullptr && otherPiece == nullptr)
+            {
+                continue;
+            }
+            if (thisPiece == nullptr || otherPiece == nullptr)
+            {
+                return false;
+            }
+
+            if (thisPiece->getType() != otherPiece->getType() || thisPiece->getColor() != otherPiece->getColor() )
             {
                 return false;
             }
@@ -130,6 +142,7 @@ bool Board::operator==(const Board& other) const
     }
     return true;
 }
+
 bool Board::operator!=(const Board& other) const
 {
     return !(*this == other);

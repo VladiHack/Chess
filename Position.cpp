@@ -1,21 +1,20 @@
 #include "Position.h"
 
 
-Position::Position(): board(), sideToPlayColor(PieceColor::White), moveNumber(1) 
+Position::Position(): board(), sideToPlayColor(PieceColor::White)
 {
     setStartingPosition();
 }
 
 
 Position::Position(const Position& other)
-    : board(other.board), moveNumber(other.moveNumber), sideToPlayColor(other.getSideToPlay()) {}
+    : board(other.board), sideToPlayColor(other.getSideToPlay()) {}
 
 Position& Position::operator=(const Position& other) 
 {
     if (this != &other)
     {
         board = other.board;
-        moveNumber = other.moveNumber;
         sideToPlayColor = other.sideToPlayColor;
     }
     return *this;
@@ -58,15 +57,6 @@ void Position::setStartingPosition()
 }
 
 
-int Position::getMoveNumber() const 
-{
-    return moveNumber;
-}
-
-void Position::setMoveNumber(int num) 
-{
-    moveNumber = num;
-}
 
 bool Position::isWhiteToPlay() const
 {
@@ -82,8 +72,6 @@ void Position::changeSideToPlay()
     else 
     {
         sideToPlayColor = PieceColor::White;
-        //Black has played, so we increment the moves
-        moveNumber++;
     }
 
 }
@@ -104,7 +92,7 @@ Board& Position::getBoard()
 
 bool Position::operator==(const Position& other) const
 {
-    return (board == other.board && moveNumber == other.moveNumber && sideToPlayColor == other.sideToPlayColor);
+    return (board == other.board && sideToPlayColor == other.sideToPlayColor);
 }
 
 bool Position::operator!=(const Position& other) const 
@@ -283,4 +271,40 @@ bool Position::isCheckMate(PieceColor color)
 bool Position::isStalemate(PieceColor color)
 {
     return !hasLegalMoves(color) && !isInCheck(color);
+}
+
+void Position::promotePawnIfNeeded(int row, int col, PieceType promoteTo) 
+{
+    Piece* piece = board.getPieceAt(row, col);
+    if (!piece || piece->getType() != PieceType::Pawn)
+    {
+        return;
+    }
+    // Check if the pawn reached promotion rank
+    if ((piece->getColor() == PieceColor::White && row == Constants::BlackBackRank) || (piece->getColor() == PieceColor::Black && row == Constants::WhiteBackRank)) 
+    {
+
+        PieceColor color = piece->getColor();
+        Piece* newPiece = nullptr;
+        switch (promoteTo) 
+        {
+        case PieceType::Queen:
+            newPiece = new Queen(color);
+            break;
+        case PieceType::Rook:
+            newPiece = new Rook(color);
+            break;
+        case PieceType::Bishop:
+            newPiece = new Bishop(color);
+            break;
+        case PieceType::Knight:
+            newPiece = new Knight(color);
+            break;
+        default:
+            newPiece = new Queen(color); 
+            break;
+        }
+
+        board.setPieceAt(row, col, newPiece);
+    }
 }
