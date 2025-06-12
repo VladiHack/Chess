@@ -14,25 +14,39 @@ void printChessBoard(const Board& board) {
     // Set Unicode mode
     _setmode(_fileno(stdout), _O_U16TEXT);
 
-    // Print the board
+    // Print column labels at top
+    wcout << L"  a b c d e f g h" << endl;
+
     for (int row = 7; row >= 0; row--) {
-        wcout << (row + 1) << L" ";
+        wcout << (row + 1) << L" "; // Row numbering
 
-        for (int col = 0; col < 8; col++) {
+        for (int col = 0; col < 8; col++)
+        {
             bool isWhiteSquare = (row + col) % 2 == 0;
-            setColor(15, isWhiteSquare ? 8 : 4);
-
             const Piece* piece = board.getPieceAt(row, col);
-            if (piece)
-                wcout << piece->getSymbol() << L' ';
-            else
-                wcout << L"  ";
-        }
-        setColor(15, 0);
-        wcout << endl;
-    }
-    wcout << L"  a b c d e f g h\n";
 
+            // Set background color (dark red or light gray)
+            int bgColor = isWhiteSquare ? 8 : 4; // 8=light gray, 4=dark red
+
+            if (piece) {
+                // Set piece color (white pieces bright white, black pieces dark gray)
+                int pieceColor = (piece->getColor() == PieceColor::White) ? 15 : 0; // 15=bright white, 0=black
+                setColor(pieceColor, bgColor);
+                wcout << piece->getSymbol() << L" ";
+            }
+            else {
+                // Empty square - just show background
+                setColor(bgColor, bgColor); // Same color for text and background
+                wcout << L"  ";
+            }
+        }
+
+        setColor(15, 0); // Reset color
+        wcout << row + 1 << endl; // Row numbering on right side
+    }
+
+    // Print column labels at bottom
+    wcout << L"  a b c d e f g h" << endl;
 
     // Reset mode
     _setmode(_fileno(stdout), _O_TEXT);
@@ -213,6 +227,12 @@ int main()
         if (position->isStalemate(position->getSideToPlay()))
         {
             cout << "Stalemate!\n";
+            printChessBoard(position->getBoard());
+            break;
+        }
+        if (position->isInsufficientMaterial())
+        {
+            cout << "Draw by insufficient material!\n";
             printChessBoard(position->getBoard());
             break;
         }

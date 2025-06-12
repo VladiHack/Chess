@@ -1,8 +1,9 @@
 ﻿    #include "Pawn.h"
 
     Pawn::Pawn(PieceColor color)
-        : Piece(color, PieceType::Pawn, (color == PieceColor::White) ? L'♙' : L'♟') {}
+        : Piece(color, PieceType::Pawn, (color == PieceColor::White) ? L'♙' : L'♙') {}
 
+    //L'♙' : L'♟'
 
     bool Pawn::isValidMove(int fromRow, int fromCol, int toRow, int toCol, const Board& board) const
     {

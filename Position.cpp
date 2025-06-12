@@ -308,3 +308,85 @@ void Position::promotePawnIfNeeded(int row, int col, PieceType promoteTo)
         board.setPieceAt(row, col, newPiece);
     }
 }
+
+bool Position::isInsufficientMaterial() const 
+{
+    int whitePiecesCount = 0;
+    int blackPiecesCount = 0;
+    int whiteKnights = 0;
+    int blackKnights = 0;
+    int whiteBishops = 0;
+    int blackBishops = 0;
+    bool whiteHasPawnOrMajor = false; 
+    bool blackHasPawnOrMajor = false;
+
+    for (int row = 0; row < Constants::ROWS; ++row) 
+    {
+        for (int col = 0; col < Constants::COLS; ++col) 
+        {
+            Piece* piece = board.getPieceAt(row, col);
+            if (!piece) continue;
+
+            PieceType type = piece->getType();
+            if (piece->getColor() == PieceColor::White) 
+            {
+                whitePiecesCount++;
+                if (type == PieceType::Knight)
+                {
+                    whiteKnights++;
+                }
+                else if (type == PieceType::Bishop)
+                {
+                    whiteBishops++;
+                }
+                else if (type == PieceType::Pawn || type == PieceType::Rook || type == PieceType::Queen) 
+                {
+                    whiteHasPawnOrMajor = true;
+                }
+            }
+            else {
+                blackPiecesCount++;
+                if (type == PieceType::Knight)
+                {
+                    blackKnights++;
+                }
+                else if (type == PieceType::Bishop)
+                {
+                    blackBishops++;
+                }
+                else if (type == PieceType::Pawn || type == PieceType::Rook || type == PieceType::Queen)
+                {
+                    blackHasPawnOrMajor = true;
+                }
+            }
+        }
+    }
+
+    // If one player has a pawn or a major piece, he can deliver checkmate
+    if (whiteHasPawnOrMajor || blackHasPawnOrMajor)
+    {
+        return false;
+    }
+
+    // Cases with insufficient material:
+    // 1. King against king
+    if (whitePiecesCount == 1 && blackPiecesCount == 1)
+    {
+        return true;
+    }
+
+    // 2. King with 1 minor piece
+    if (whitePiecesCount == 2 ||  blackPiecesCount == 2 )
+    {
+        return true;
+    }
+
+    // 3. King and 2 knights is a draw
+    if ((whitePiecesCount == 3 && whiteKnights == 2 && blackPiecesCount == 1) ||
+        (blackPiecesCount == 3 && blackKnights == 2 && whitePiecesCount == 1)) {
+        return true; 
+    }
+
+
+    return false;
+}
