@@ -18,15 +18,16 @@ void printChessBoard(const Board& board) {
     // Print column labels at top
     wcout << L"  a b c d e f g h" << endl;
 
-    for (int row = 7; row >= 0; row--) {
+    for (int row = Constants::BlackBackRank; row >= 0; row--) {
         wcout << (row + 1) << L" "; // Row numbering
 
-        for (int col = 0; col < 8; col++) {
+        for (int col = 0; col < Constants::COLS; col++)
+        {
             bool isWhiteSquare = (row + col) % 2 == 0;
             const Piece* piece = board.getPieceAt(row, col);
 
             // Set background color (dark red or light gray)
-            int bgColor = isWhiteSquare ? 8 : 4; // 8=light gray, 4=dark red
+            int bgColor = isWhiteSquare ? Constants::LightSquaresColor : Constants::DarkSquaresColor; 
 
             if (piece) {
                 // Set piece color (white pieces bright white, black pieces dark gray)
@@ -91,7 +92,8 @@ int main() {
         cin >> choice;
         cin.ignore(); // Clear newline
 
-        if (choice == 1) {
+        if (choice == 1) 
+        {
             // New game
             position = new Position();
             position->setStartingPosition();
@@ -100,10 +102,13 @@ int main() {
             gameLoaded = true;
             break;
         }
-        else if (choice == 2) {
+        else if (choice == 2) 
+        {
             // Load game
-            if (game.loadFromFile(Constants::FILE_NAME)) {
-                if (game.getHistory().getSize() > 0) {
+            if (game.loadFromFile(Constants::FILE_NAME)) 
+            {
+                if (game.getHistory().getSize() > 0) 
+                {
                     position = new Position(*game.getHistory().back());
                     gameLoaded = true;
                     cout << "Game loaded successfully!\n";
@@ -118,11 +123,15 @@ int main() {
             gameLoaded = true;
             break;
         }
-        else if (choice == 3) {
+        else if (choice == 3) 
+        {
+            cout << "Invalid choice.\n";
             return 0;
         }
-        else {
-            cout << "Invalid choice. Try again.\n";
+        else 
+        {
+            cout << "Invalid choice.\n";
+            return 0;
         }
     }
 
@@ -134,14 +143,18 @@ int main() {
         char input[20];
         cin.getline(input, 20);
 
-        if (strcmp(input, "exit") == 0) {
+        if (strcmp(input, "exit") == 0) 
+        {
             break;
         }
-        else if (strcmp(input, "save") == 0) {
-            if (game.saveToFile(Constants::FILE_NAME)) {
+        else if (strcmp(input, "save") == 0)
+        {
+            if (game.saveToFile(Constants::FILE_NAME)) 
+            {
                 cout << "Game saved successfully to " << Constants::FILE_NAME << "!\n";
             }
-            else {
+            else
+            {
                 cout << "Failed to save game.\n";
             }
             continue;
@@ -149,7 +162,7 @@ int main() {
 
         Board& board = position->getBoard();
         PieceColor currentColor = position->isWhiteToPlay() ? PieceColor::White : PieceColor::Black;
-        int row = (currentColor == PieceColor::White) ? 0 : 7;
+        int row = (currentColor == PieceColor::White) ? Constants::WhiteBackRank : Constants::BlackBackRank;
 
         // Handle short castle
         if (strcmp(input, "0-0") == 0) {
@@ -158,10 +171,10 @@ int main() {
                 Piece* rook = board.getPieceAt(row, Constants::KingsideRookCol);
 
                 // move king
-                board.play(row, Constants::KingCol, row, Constants::KingCol + 2, king);
+                board.play(row, Constants::KingCol, row, Constants::KingShortCastleCol, king);
 
                 // move rook
-                board.play(row, Constants::KingsideRookCol, row, Constants::KingCol + 1, rook);
+                board.play(row, Constants::KingsideRookCol, row, Constants::RookShortCastleCol, rook);
 
                 cout << "Short castle successful!\n";
                 position->changeSideToPlay();
@@ -175,23 +188,26 @@ int main() {
         }
 
         // Handle long castle
-        if (strcmp(input, "0-0-0") == 0) {
-            if (position->canLongCastle(currentColor)) {
+        if (strcmp(input, "0-0-0") == 0) 
+        {
+            if (position->canLongCastle(currentColor)) 
+            {
                 Piece* king = board.getPieceAt(row, Constants::KingCol);
                 Piece* rook = board.getPieceAt(row, Constants::QueensideRookCol);
 
                 // move king
-                board.play(row, Constants::KingCol, row, Constants::KingCol - 2, king);
+                board.play(row, Constants::KingCol, row, Constants::KingLongCastleCol, king);
 
                 // move rook
-                board.play(row, Constants::QueensideRookCol, row, Constants::KingCol - 1, rook);
+                board.play(row, Constants::QueensideRookCol, row, Constants::RookLongCastleCol, rook);
 
                 cout << "Long castle successful!\n";
                 position->changeSideToPlay();
                 game.addPosition(new Position(*position));
                 continue;
             }
-            else {
+            else 
+            {
                 cout << "Cannot perform long castle.\n";
                 continue;
             }
@@ -199,28 +215,33 @@ int main() {
 
         // Normal move
         int fromRow, fromCol, toRow, toCol;
-        if (!parseMove(input, fromRow, fromCol, toRow, toCol)) {
+        if (!parseMove(input, fromRow, fromCol, toRow, toCol)) 
+        {
             cout << "Invalid input format. Use format like 'e2 e4' or '0-0' for castling.\n";
             continue;
         }
 
         Piece* piece = board.getPieceAt(fromRow, fromCol);
-        if (!piece) {
+        if (!piece)
+        {
             cout << "No piece at source square.\n";
             continue;
         }
 
-        if (position->getSideToPlay() != piece->getColor()) {
+        if (position->getSideToPlay() != piece->getColor()) 
+        {
             cout << "It's not your turn!\n";
             continue;
         }
 
-        if (!piece->isValidMove(fromRow, fromCol, toRow, toCol, board)) {
+        if (!piece->isValidMove(fromRow, fromCol, toRow, toCol, board)) 
+        {
             cout << "Invalid move for this piece.\n";
             continue;
         }
 
-        if (!position->isLegalMove(fromRow, fromCol, toRow, toCol)) {
+        if (!position->isLegalMove(fromRow, fromCol, toRow, toCol)) 
+        {
             cout << "You are in check or this move puts you in check!\n";
             continue;
         }
@@ -230,8 +251,9 @@ int main() {
 
         // Check for promotion
         if (piece->getType() == PieceType::Pawn &&
-            ((piece->getColor() == PieceColor::White && toRow == 7) ||
-                (piece->getColor() == PieceColor::Black && toRow == 0))) {
+            ((piece->getColor() == PieceColor::White && toRow == Constants::BlackBackRank) ||
+                (piece->getColor() == PieceColor::Black && toRow == Constants::WhiteBackRank))) 
+        {
 
             cout << "Promote to (q, r, b, n): ";
             char choice;
@@ -279,7 +301,8 @@ int main() {
         }
     }
 
-    if (position) {
+    if (position) 
+    {
         delete position;
     }
 

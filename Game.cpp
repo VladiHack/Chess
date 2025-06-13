@@ -144,7 +144,7 @@ bool Game::loadFromFile(const std::string& filename)
                 {
                     PieceType type;
                     PieceColor pieceColor;
-                    bool hasMoved;
+                    bool hasMoved=false;
 
                     inFile.read((char*)(&type), sizeof(type));
                     inFile.read((char*)(&pieceColor), sizeof(pieceColor));
@@ -161,6 +161,7 @@ bool Game::loadFromFile(const std::string& filename)
                     case PieceType::Queen: piece = new Queen(pieceColor); break;
                     case PieceType::King: piece = new King(pieceColor); break;
                     }
+                    piece->setHasMoved(hasMoved);
                     board.setPieceAt(row, col, piece);
                 }
                 else

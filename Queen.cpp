@@ -3,7 +3,7 @@
 #include "Bishop.h"
 
 Queen::Queen(PieceColor color)
-    : Piece(color, PieceType::Queen, (color == PieceColor::White) ? L'♕' : L'♛')
+    : Piece(color, PieceType::Queen, (color == PieceColor::White) ? Constants::WhiteQueenIcon : Constants::BlackQueenIcon)
 {}
 
 bool Queen::isValidMove(int fromRow, int fromCol, int toRow, int toCol, const Board& board) const

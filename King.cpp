@@ -2,7 +2,7 @@
 #include <cmath>
 #include "Board.h"
 
-King::King(PieceColor color) : Piece(color, PieceType::King, (color == PieceColor::White) ? L'♔' : L'♚') {}
+King::King(PieceColor color) : Piece(color, PieceType::King, (color == PieceColor::White) ? Constants::WhiteKingIcon : Constants::BlackKingIcon) {}
 
 bool King::isValidMove(int fromRow, int fromCol, int toRow, int toCol, const Board& board) const 
 {

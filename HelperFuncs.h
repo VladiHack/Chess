@@ -28,3 +28,13 @@ inline bool remainsOnTheSameSquare(int rowFrom, int colFrom, int rowTo, int colT
     return (rowFrom == rowTo) && (colFrom == colTo);
 }
 
+// Check for L shape move: (2,1) or (1,2)
+inline bool isLShapeMove(int rowDiff, int colDiff)
+{
+    if ((rowDiff == 2 && colDiff == 1) || (rowDiff == 1 && colDiff == 2))
+    {
+        return true;
+    }
+    return false;
+}
+

@@ -18,5 +18,6 @@ public:
 
     void setHasMoved(int rowFrom,int colFrom,int rowTo,int colTo) override;
     bool getHasMoved() const override;
+    virtual void setHasMoved(bool val) override;
 
 };

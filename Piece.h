@@ -24,6 +24,7 @@ public:
     PieceType getType() const;
     wchar_t getSymbol() const;
     virtual bool getHasMoved() const;
+    virtual void setHasMoved(bool val);
     virtual void setHasMoved(int rowFrom,int colFrom,int rowTo,int colTo);
 
     virtual bool isValidMove(int fromRow, int fromCol, int toRow, int toCol, const Board& board) const = 0;

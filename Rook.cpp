@@ -1,7 +1,7 @@
 ﻿#include "Rook.h"
 
 Rook::Rook(PieceColor color)
-    : Piece(color, PieceType::Rook, (color == PieceColor::White) ? L'♖' : L'♜') {}
+    : Piece(color, PieceType::Rook, (color == PieceColor::White) ? Constants::WhiteRookIcon : Constants::BlackRookIcon) {}
 
 bool Rook::isValidMove(int fromRow, int fromCol, int toRow, int toCol, const Board& board) const
 {
@@ -22,12 +22,12 @@ bool Rook::isValidMove(int fromRow, int fromCol, int toRow, int toCol, const Boa
     if (fromRow == toRow) 
     {
         // horizontal move
-        stepCol = (toCol > fromCol) ? 1 : -1;
+        stepCol = (toCol > fromCol) ? Constants::DirectionWhitePiece : Constants::DirectionBlackPiece;
     }
     else
     {
         // vertical move
-        stepRow = (toRow > fromRow) ? 1 : -1;
+        stepRow = (toRow > fromRow) ? Constants::DirectionWhitePiece : Constants::DirectionBlackPiece;
     }
 
     // Check path is clear (exclude destination square)

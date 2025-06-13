@@ -35,3 +35,7 @@ void Piece::setHasMoved(int rowFrom,int colFrom,int rowTo,int colTo)
 {
     hasMoved = true;
 }
+void Piece::setHasMoved(bool val)
+{
+    hasMoved = val;
+}

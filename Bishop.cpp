@@ -1,7 +1,7 @@
 ﻿#include "Bishop.h"
 
 Bishop::Bishop(PieceColor color)
-    : Piece(color, PieceType::Bishop, (color == PieceColor::White) ? L'♗' : L'♝'){}
+    : Piece(color, PieceType::Bishop, (color == PieceColor::White) ? Constants::WhiteBishopIcon : Constants::BlackBishopIcon){}
 
 bool Bishop::isValidMove(int fromRow, int fromCol, int toRow, int toCol, const Board& board) const
 {
@@ -20,8 +20,8 @@ bool Bishop::isValidMove(int fromRow, int fromCol, int toRow, int toCol, const B
         return false;
     }
 
-    int stepRow = (rowDiff > 0) ? 1 : -1;
-    int stepCol = (colDiff > 0) ? 1 : -1;
+    int stepRow = (rowDiff > 0) ? Constants::DirectionWhitePiece : Constants::DirectionBlackPiece;
+    int stepCol = (colDiff > 0) ? Constants::DirectionWhitePiece : Constants::DirectionBlackPiece;
 
     // Check path is clear (exclude destination square)
     int currRow = fromRow + stepRow;
@@ -30,7 +30,8 @@ bool Bishop::isValidMove(int fromRow, int fromCol, int toRow, int toCol, const B
     {
         if (board.getPieceAt(currRow, currCol) != nullptr)
         {
-            return false; // path blocked
+            // path blocked
+            return false; 
         }
 
         currRow += stepRow;

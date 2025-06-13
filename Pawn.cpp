@@ -1,7 +1,7 @@
 ﻿    #include "Pawn.h"
 
     Pawn::Pawn(PieceColor color)
-        : Piece(color, PieceType::Pawn, (color == PieceColor::White) ? L'♙' : L'♙') {}
+        : Piece(color, PieceType::Pawn, Constants::PawnIcon) {}
 
     bool Pawn::isValidMove(int fromRow, int fromCol, int toRow, int toCol, const Board& board) const
     {
@@ -11,8 +11,8 @@
         }
 
 
-        int direction = (color == PieceColor::White) ? 1 : -1;
-        int startRow = (color == PieceColor::White) ? 1 : 6;
+        int direction = (color == PieceColor::White) ? Constants::DirectionWhitePiece : Constants::DirectionBlackPiece;
+        int startRow = (color == PieceColor::White) ? Constants::WhitePawnRow : Constants::BlackPawnRow;
 
         // Basic forward move
         if (fromCol == toCol)
@@ -36,7 +36,7 @@
         }
 
         // Capture diagonally
-        if (absVal(toCol - fromCol) == 1 && toRow - fromRow == direction)
+        if (absVal(toCol - fromCol) == absVal(direction) && toRow - fromRow == direction)
         {
             Piece* target = board.getPieceAt(toRow, toCol);
             if (target != nullptr && target->getColor() != color)
@@ -81,4 +81,9 @@
     bool Pawn::getHasMoved() const 
     {
         return hasJustDoubleMoved;
+    }
+
+    void Pawn::setHasMoved(bool val) 
+    {
+        hasJustDoubleMoved = val;
     }

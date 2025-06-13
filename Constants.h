@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 namespace Constants {
 
@@ -39,5 +39,45 @@ namespace Constants {
     constexpr int WhiteBackRank = 0;
     constexpr int BlackBackRank = 7;
 
+    //Icons 
+    constexpr wchar_t WhiteBishopIcon = L'♗';
+    constexpr wchar_t BlackBishopIcon = L'♝';
+
+    constexpr wchar_t WhiteKingIcon = L'♔';
+    constexpr wchar_t BlackKingIcon = L'♚';
+
+    constexpr wchar_t WhiteKnightIcon = L'♘';
+    constexpr wchar_t BlackKnightIcon = L'♞';
+
+    constexpr wchar_t PawnIcon = L'♙';
+
+    constexpr wchar_t WhiteQueenIcon = L'♕';
+    constexpr wchar_t BlackQueenIcon = L'♛';
+
+    constexpr wchar_t WhiteRookIcon = L'♖';
+    constexpr wchar_t BlackRookIcon = L'♜';
+
+
+    //Moves
+    constexpr int DirectionWhitePiece = 1;
+    constexpr int DirectionBlackPiece = -1;
+
+
+    //Castle coordinates
+
+    //Short castle
+    constexpr int KingShortCastleCol = 6;
+    constexpr int RookShortCastleCol = 5;
+
+    //Long castle
+    constexpr int KingLongCastleCol = 2;
+    constexpr int RookLongCastleCol = 3;
+
+    //Colors
+    // 8=light gray, 4=dark red
+    constexpr int LightSquaresColor = 8;
+    constexpr int DarkSquaresColor = 4;
+    constexpr int WhitePiecesColor = 2;
+    constexpr int BlackPiecesColor = 3;
 }
 
