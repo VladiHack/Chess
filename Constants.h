@@ -85,7 +85,10 @@ namespace Constants {
     constexpr int OptionLoadGame = 2;
     constexpr int OptionExit = 3;
 
-    constexpr int INPUT_LEN = 20;
-    
+    constexpr int BUFFER_LEN = 32;
+
+    //Coordinates in format : square + ' ' + square
+    constexpr int INPUT_LEN = 5;
+    constexpr int EMPTY_POSITION = 2;
 }
 
