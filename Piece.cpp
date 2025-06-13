@@ -39,3 +39,15 @@ void Piece::setHasMoved(bool val)
 {
     hasMoved = val;
 }
+
+bool Piece::operator==(const Piece& other) const 
+{
+    return this->type == other.type &&
+        this->color == other.color &&
+        this->symbol == other.symbol;
+}
+
+bool Piece::operator!=(const Piece& other) const
+{
+    return !(*this == other);
+}

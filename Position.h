@@ -39,6 +39,10 @@ public:
     void promotePawnIfNeeded(int row, int col, PieceType promoteTo);
     bool isInsufficientMaterial() const;
 
+    // Squares between rook and king:(must be empty)
+    bool hasEmptyInBetweenSquares(int row, int colStart,int colFinish, PieceColor color);
+
+
     bool operator==(const Position& other) const;
     bool operator!=(const Position& other) const;
 };

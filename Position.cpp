@@ -121,7 +121,7 @@ bool Position::squareIsAttacked(int row, int col, PieceColor byColor)
 
 bool Position::canShortCastle(PieceColor color) 
 {
-    int row = (color == PieceColor::White) ? 0 : 7;
+    int row = (color == PieceColor::White) ? Constants::WhiteBackRank : Constants::BlackBackRank;
 
     Piece* king = board.getPieceAt(row,Constants::KingCol);
     Piece* rook = board.getPieceAt(row,Constants::KingsideRookCol);
@@ -136,14 +136,11 @@ bool Position::canShortCastle(PieceColor color)
     }
 
     // Squares between king and rook must be empty and not attacked
-    for (int col = Constants::KingCol + 1; col < Constants::KingsideRookCol; col++)
-    {
-        if (board.getPieceAt(row, col)|| squareIsAttacked(row,col, color == PieceColor::White ? PieceColor::Black : PieceColor::White))
-        {
-            return false;
-        }
-    }
 
+    if (hasEmptyInBetweenSquares(row, Constants::KingCol + 1, Constants::KingsideRookCol, color) == false)
+    {
+        return false;
+    }
     // King must not be in check
     if (squareIsAttacked(row, Constants::KingCol, color == PieceColor::White ? PieceColor::Black : PieceColor::White))
     {
@@ -171,19 +168,10 @@ bool Position::canLongCastle(PieceColor color)
     }
 
     // Squares between rook and king:(must be empty)
-    for (int col = Constants::QueensideRookCol + 1; col < Constants::KingCol; ++col)
+    if (hasEmptyInBetweenSquares(row, Constants::QueensideRookCol + 1, Constants::KingCol, color) == false)
     {
-        if (board.getPieceAt(row, col))
-        {
-            return false;
-        }
-
-        if (squareIsAttacked(row, col, color == PieceColor::White ? PieceColor::Black : PieceColor::White))
-        {
-            return false;
-        }
+        return false;
     }
-
     // Also check that king's original square is not attacked
     if (squareIsAttacked(row, Constants::KingCol, color == PieceColor::White ? PieceColor::Black : PieceColor::White))
     {
@@ -394,4 +382,21 @@ bool Position::isInsufficientMaterial() const
 void Position::setSideToPlayColor(PieceColor color)
 {
     sideToPlayColor = color;
+}
+
+bool Position::hasEmptyInBetweenSquares(int row,int colStart,int colFinish, PieceColor color)
+{
+    for (int col = colStart; col < colFinish; ++col)
+    {
+        if (board.getPieceAt(row, col))
+        {
+            return false;
+        }
+
+        if (squareIsAttacked(row, col, color == PieceColor::White ? PieceColor::Black : PieceColor::White))
+        {
+            return false;
+        }
+    }
+    return true;
 }

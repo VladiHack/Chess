@@ -29,9 +29,10 @@ void printChessBoard(const Board& board) {
             // Set background color (dark red or light gray)
             int bgColor = isWhiteSquare ? Constants::LightSquaresColor : Constants::DarkSquaresColor; 
 
-            if (piece) {
+            if (piece)
+            {
                 // Set piece color (white pieces bright white, black pieces dark gray)
-                int pieceColor = (piece->getColor() == PieceColor::White) ? 15 : 0; // 15=bright white, 0=black
+                int pieceColor = (piece->getColor() == PieceColor::White) ? Constants::WhitePiecesColor : Constants::BlackPiecesColor; 
                 setColor(pieceColor, bgColor);
                 wcout << piece->getSymbol() << L" ";
             }
@@ -42,7 +43,7 @@ void printChessBoard(const Board& board) {
             }
         }
 
-        setColor(15, 0); // Reset color
+        setColor(Constants::WhitePiecesColor, Constants::BlackPiecesColor); // Reset color
         wcout << row + 1 << endl; // Row numbering on right side
     }
 
@@ -92,7 +93,7 @@ int main() {
         cin >> choice;
         cin.ignore(); // Clear newline
 
-        if (choice == 1) 
+        if (choice == Constants::OptionNewGame)
         {
             // New game
             position = new Position();
@@ -102,7 +103,7 @@ int main() {
             gameLoaded = true;
             break;
         }
-        else if (choice == 2) 
+        else if (choice == Constants::OptionLoadGame) 
         {
             // Load game
             if (game.loadFromFile(Constants::FILE_NAME)) 
@@ -123,9 +124,9 @@ int main() {
             gameLoaded = true;
             break;
         }
-        else if (choice == 3) 
+        else if (choice == Constants::OptionExit) 
         {
-            cout << "Invalid choice.\n";
+            cout << "Exit.\n";
             return 0;
         }
         else 
@@ -140,8 +141,8 @@ int main() {
         printChessBoard(position->getBoard());
 
         cout << "\nEnter your move (e.g. 'e2 e4', '0-0', '0-0-0'), 'save', 'exit': ";
-        char input[20];
-        cin.getline(input, 20);
+        char input[Constants::INPUT_LEN];
+        cin.getline(input, Constants::INPUT_LEN);
 
         if (strcmp(input, "exit") == 0) 
         {

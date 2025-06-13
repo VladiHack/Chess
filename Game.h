@@ -3,7 +3,8 @@
 #include "Position.h"
 #include <fstream>
 
-class Game {
+class Game 
+{
 private:
     MyVector<Position*> history;
 

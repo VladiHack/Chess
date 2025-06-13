@@ -134,7 +134,7 @@ bool Board::operator==(const Board& other) const
                 return false;
             }
 
-            if (thisPiece->getType() != otherPiece->getType() || thisPiece->getColor() != otherPiece->getColor() )
+            if (*thisPiece!=*otherPiece)
             {
                 return false;
             }

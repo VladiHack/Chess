@@ -19,6 +19,10 @@ public:
     Piece(PieceColor color, PieceType type, const wchar_t symbol);
     Piece(const Piece& piece);
     virtual ~Piece() = default;
+    virtual bool operator==(const Piece& other) const;
+    virtual bool operator!=(const Piece& other) const;
+
+
 
     PieceColor getColor() const;
     PieceType getType() const;

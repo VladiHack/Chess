@@ -74,10 +74,18 @@ namespace Constants {
     constexpr int RookLongCastleCol = 3;
 
     //Colors
-    // 8=light gray, 4=dark red
+    // 8=light gray, 4=dark red, 15=white, 0=black
     constexpr int LightSquaresColor = 8;
     constexpr int DarkSquaresColor = 4;
-    constexpr int WhitePiecesColor = 2;
-    constexpr int BlackPiecesColor = 3;
+    constexpr int WhitePiecesColor = 15;
+    constexpr int BlackPiecesColor = 0;
+
+    //Game options
+    constexpr int OptionNewGame = 1;
+    constexpr int OptionLoadGame = 2;
+    constexpr int OptionExit = 3;
+
+    constexpr int INPUT_LEN = 20;
+    
 }
 

@@ -1,13 +1,5 @@
-﻿  Bishop.cpp
-  Board.cpp
-  Chess.cpp
+﻿  Chess.cpp
   Game.cpp
-  King.cpp
-  Knight.cpp
-  Pawn.cpp
-  Piece.cpp
   Position.cpp
-  Queen.cpp
-  Rook.cpp
   Generating Code...
   Chess.vcxproj -> C:\Users\Vladi Boychev\Desktop\Chess\Chess\x64\Debug\Chess.exe
