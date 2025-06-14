@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include "MyString.h"
 
 namespace Constants {
 
@@ -90,5 +91,12 @@ namespace Constants {
     //Coordinates in format : square + ' ' + square
     constexpr int INPUT_LEN = 5;
     constexpr int EMPTY_POSITION = 2;
+
+    //Commands
+    const MyString EXIT_COMMAND = "exit";
+    const MyString SAVE_COMMAND = "save";
+    const MyString SHORT_CASTLE_COMMAND = "0-0";
+    const MyString LONG_CASTLE_COMMAND = "0-0-0";
+
 }
 

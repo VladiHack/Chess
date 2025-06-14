@@ -1,2 +1,8 @@
 ﻿  App.cpp
+  Chess.cpp
+  ExitCommand.cpp
+  ExitMenuCommand.cpp
+  LoadGameCommand.cpp
+  NewGameCommand.cpp
+  Generating Code...
   Chess.vcxproj -> C:\Users\Vladi Boychev\Desktop\Chess\Chess\x64\Debug\Chess.exe

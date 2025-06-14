@@ -13,6 +13,12 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="Header Files\CommandHierarchy">
+      <UniqueIdentifier>{49bac9fe-9b82-4c76-bed8-316488e585d1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Utils">
+      <UniqueIdentifier>{8211a5a9-ac24-4110-8cca-8d9df2a892d1}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Chess.cpp">
@@ -50,6 +56,54 @@
     </ClCompile>
     <ClCompile Include="App.cpp">
       <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="MyString.cpp">
+      <Filter>Header Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ExitCommand.cpp">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClCompile>
+    <ClCompile Include="SaveCommand.cpp">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClCompile>
+    <ClCompile Include="Utils.cpp">
+      <Filter>Header Files\Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="ShortCastleCommand.cpp">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClCompile>
+    <ClCompile Include="LongCastleCommand.cpp">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClCompile>
+    <ClCompile Include="MoveCommand.cpp">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClCompile>
+    <ClCompile Include="PromotionCommand.cpp">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClCompile>
+    <ClCompile Include="GameEndCommand.cpp">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClCompile>
+    <ClCompile Include="ThreefoldRepetitionCommand.cpp">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClCompile>
+    <ClCompile Include="CheckmateCommand.cpp">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClCompile>
+    <ClCompile Include="StalemateCommand.cpp">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClCompile>
+    <ClCompile Include="InsufficientMaterialCommand.cpp">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClCompile>
+    <ClCompile Include="NewGameCommand.cpp">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClCompile>
+    <ClCompile Include="LoadGameCommand.cpp">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClCompile>
+    <ClCompile Include="ExitMenuCommand.cpp">
+      <Filter>Header Files\CommandHierarchy</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -94,6 +148,60 @@
     </ClInclude>
     <ClInclude Include="App.h">
       <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="MyString.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Command.h">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClInclude>
+    <ClInclude Include="ExitCommand.h">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClInclude>
+    <ClInclude Include="SaveCommand.h">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClInclude>
+    <ClInclude Include="Utils.h">
+      <Filter>Header Files\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="ShortCastleCommand.h">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClInclude>
+    <ClInclude Include="LongCastleCommand.h">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClInclude>
+    <ClInclude Include="MoveCommand.h">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClInclude>
+    <ClInclude Include="PromotionCommand.h">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClInclude>
+    <ClInclude Include="GameEndCommand.h">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClInclude>
+    <ClInclude Include="ThreefoldRepetitionCommand.h">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClInclude>
+    <ClInclude Include="CheckmateCommand.h">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClInclude>
+    <ClInclude Include="StalemateCommand.h">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClInclude>
+    <ClInclude Include="InsufficientMaterialCommand.h">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClInclude>
+    <ClInclude Include="MenuCommand.h">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClInclude>
+    <ClInclude Include="NewGameCommand.h">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClInclude>
+    <ClInclude Include="LoadGameCommand.h">
+      <Filter>Header Files\CommandHierarchy</Filter>
+    </ClInclude>
+    <ClInclude Include="ExitMenuCommand.h">
+      <Filter>Header Files\CommandHierarchy</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
