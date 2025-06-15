@@ -100,7 +100,7 @@ bool Position::operator!=(const Position& other) const
     return !(*this == other);
 }
 
-bool Position::squareIsAttacked(int row, int col, PieceColor byColor) 
+bool Position::squareIsAttacked(int row, int col, PieceColor byColor) const
 {
     for (int startRow = 0; startRow < Constants::ROWS; ++startRow) 
     {
@@ -119,7 +119,7 @@ bool Position::squareIsAttacked(int row, int col, PieceColor byColor)
     return false;
 }
 
-bool Position::canShortCastle(PieceColor color) 
+bool Position::canShortCastle(PieceColor color) const
 {
     int row = (color == PieceColor::White) ? Constants::WhiteBackRank : Constants::BlackBackRank;
 
@@ -150,7 +150,7 @@ bool Position::canShortCastle(PieceColor color)
     return true;
 }
 
-bool Position::canLongCastle(PieceColor color)
+bool Position::canLongCastle(PieceColor color) const
 {
     int row = (color == PieceColor::White) ? Constants::WhiteKingRow : Constants::BlackKingRow;
 
@@ -214,7 +214,7 @@ bool Position::hasLegalMoves(PieceColor color) const
     return false;
 }
 
-bool Position::isInCheck(PieceColor color) 
+bool Position::isInCheck(PieceColor color) const
 {
     int rowKing = 0;
     int colKing = 0;
@@ -229,7 +229,7 @@ bool Position::isInCheck(PieceColor color)
     }
 }
 
-bool Position::isLegalMove(int rowFrom, int colFrom, int rowTo, int colTo)
+bool Position::isLegalMove(int rowFrom, int colFrom, int rowTo, int colTo) const
 {
     if (isOutOfBoard(Constants::ROWS, Constants::COLS, rowTo, colTo) || remainsOnTheSameSquare(rowFrom,colFrom,rowTo,colTo))
     {
@@ -252,11 +252,11 @@ bool Position::isLegalMove(int rowFrom, int colFrom, int rowTo, int colTo)
 
 }
 
-bool Position::isCheckMate(PieceColor color) 
+bool Position::isCheckMate(PieceColor color) const
 {
     return !hasLegalMoves(color) && isInCheck(color);
 }
-bool Position::isStalemate(PieceColor color)
+bool Position::isStalemate(PieceColor color) const
 {
     return !hasLegalMoves(color) && !isInCheck(color);
 }
@@ -384,7 +384,7 @@ void Position::setSideToPlayColor(PieceColor color)
     sideToPlayColor = color;
 }
 
-bool Position::hasEmptyInBetweenSquares(int row,int colStart,int colFinish, PieceColor color)
+bool Position::hasEmptyInBetweenSquares(int row,int colStart,int colFinish, PieceColor color) const
 {
     for (int col = colStart; col < colFinish; ++col)
     {

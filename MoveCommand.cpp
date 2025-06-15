@@ -12,17 +12,20 @@ bool MoveCommand::execute(Game& game, Position* position, bool& gameEnd) const
         return false;  // Command failed
     }
 
-    if (position->getSideToPlay() != piece->getColor()) {
+    if (position->getSideToPlay() != piece->getColor()) 
+    {
         std::wcout << "It's not your turn!\n";
         return false;  // Command failed
     }
 
-    if (!piece->isValidMove(fromRow, fromCol, toRow, toCol, board)) {
+    if (!piece->isValidMove(fromRow, fromCol, toRow, toCol, board))
+    {
         std::wcout << "Invalid move for this piece.\n";
         return false;  // Command failed
     }
 
-    if (!position->isLegalMove(fromRow, fromCol, toRow, toCol)) {
+    if (!position->isLegalMove(fromRow, fromCol, toRow, toCol)) 
+    {
         std::wcout << "Move is not legal (you are in check or will be in check).\n";
         return false;  // Command failed
     }

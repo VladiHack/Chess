@@ -30,7 +30,7 @@ public:
     void play(int rowFrom, int ColFrom, int rowTo, int colTo, Piece* piece);
     bool isEnPassantMove(int rowFrom, int colFrom, int rowTo, int colTo, Piece* piece) const;
 
-    void getKingCoordinates(int& row, int& col, PieceColor color);
+    void getKingCoordinates(int& row, int& col, PieceColor color) const;
 
     bool operator==(const Board& other) const;
     bool operator!=(const Board& other) const;

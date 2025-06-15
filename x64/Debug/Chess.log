@@ -1,8 +1,31 @@
 ﻿  App.cpp
+  Bishop.cpp
+  Board.cpp
+  CheckmateCommand.cpp
   Chess.cpp
   ExitCommand.cpp
   ExitMenuCommand.cpp
+  Game.cpp
+  GameEndCommand.cpp
+  InsufficientMaterialCommand.cpp
+  King.cpp
+  Knight.cpp
   LoadGameCommand.cpp
+  LongCastleCommand.cpp
+  MoveCommand.cpp
   NewGameCommand.cpp
+  Pawn.cpp
+  Piece.cpp
+  Position.cpp
+  PromotionCommand.cpp
+  Generating Code...
+  Compiling...
+  Queen.cpp
+  Rook.cpp
+  SaveCommand.cpp
+  ShortCastleCommand.cpp
+  StalemateCommand.cpp
+  ThreefoldRepetitionCommand.cpp
+  Utils.cpp
   Generating Code...
   Chess.vcxproj -> C:\Users\Vladi Boychev\Desktop\Chess\Chess\x64\Debug\Chess.exe

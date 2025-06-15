@@ -1,4 +1,3 @@
-// CheckmateCommand.h
 #pragma once
 #include "CheckmateCommand.h"
 

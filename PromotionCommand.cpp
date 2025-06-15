@@ -9,7 +9,8 @@ PromotionCommand::PromotionCommand(int toRow, int toCol, Piece* piece)
 
 bool PromotionCommand::execute(Game& game, Position* position, bool& gameEnd) const
 {
-    if (piece->getType() != PieceType::Pawn) {
+    if (piece->getType() != PieceType::Pawn) 
+    {
         return true; // Not a pawn, no promotion needed
     }
 

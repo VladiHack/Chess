@@ -21,10 +21,10 @@ class App
 public:
     void build();
 private:
-    void showMenu();
-    bool handleMenuChoice(int choice, Game& game, Position*& position, bool& gameLoaded);
-    void gameLoop(Game& game, Position* position);
-    bool processInput(const MyString& input, Game& game, Position* position, bool& gameEnd);
+    void showMenu() const;
+    bool handleMenuChoice(int choice,Game& game, Position*& position, bool& gameLoaded) const;
+    void gameLoop(Game& game, Position* position) const;
+    bool processInput(const MyString& input, Game& game, Position* position, bool& gameEnd)const;
 
-    bool parseMove(const MyString& input, int& fromRow, int& fromCol, int& toRow, int& toCol);
+    bool parseMove(const MyString& input, int& fromRow, int& fromCol, int& toRow, int& toCol)const;
 };

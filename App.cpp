@@ -3,16 +3,17 @@
 
 using namespace std;
 
-void App::showMenu() 
+void App::showMenu() const
 {
     wcout << "1. New Game\n2. Load Game\n3. Exit\nChoose option: ";
 }
 
-bool App::handleMenuChoice(int choice, Game& game, Position*& position, bool& gameLoaded) 
+bool App::handleMenuChoice(int choice,Game& game, Position*& position, bool& gameLoaded) const
 {
     MenuCommand* command = nullptr;
 
-    switch (choice) {
+    switch (choice) 
+    {
     case Constants::OptionNewGame:
         command = new NewGameCommand();
         break;
@@ -32,7 +33,7 @@ bool App::handleMenuChoice(int choice, Game& game, Position*& position, bool& ga
     return result;
 }
 
-bool App::parseMove(const MyString& input, int& fromRow, int& fromCol, int& toRow, int& toCol) 
+bool App::parseMove(const MyString& input, int& fromRow, int& fromCol, int& toRow, int& toCol) const
 {
     if (input.getSize() < Constants::INPUT_LEN || input[Constants::EMPTY_POSITION] != ' ') return false;
 
@@ -50,7 +51,7 @@ bool App::parseMove(const MyString& input, int& fromRow, int& fromCol, int& toRo
     return true;
 }
 
-bool App::processInput(const MyString& input, Game& game, Position* position, bool& gameEnd)
+bool App::processInput(const MyString& input, Game& game, Position* position, bool& gameEnd) const
 {
     if (input == Constants::EXIT_COMMAND)
     {
@@ -131,7 +132,7 @@ bool App::processInput(const MyString& input, Game& game, Position* position, bo
     return true;
 }
 
-void App::gameLoop(Game& game, Position* position) 
+void App::gameLoop(Game& game, Position* position) const
 {
     bool gameEnd = false;
     while (!gameEnd) 
@@ -164,7 +165,8 @@ void App::gameLoop(Game& game, Position* position)
     }
 }
 
-void App::build() {
+void App::build() 
+{
     Game game;
     Position* position = nullptr;
     bool gameLoaded = false;
